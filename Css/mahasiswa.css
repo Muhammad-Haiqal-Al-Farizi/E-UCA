@@ -1,0 +1,182 @@
+/* Css/mahasiswa-uca.css - Mahasiswa Dashboard dengan Tema UCA */
+
+/* Join Kelas Section */
+.join-kelas-section {
+    background: var(--uca-gradient-primary);
+    padding: 2rem;
+    border-radius: 12px;
+    color: white;
+    margin-bottom: 2rem;
+}
+
+.join-kelas-form {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.kode-input-wrapper {
+    flex: 1;
+    min-width: 250px;
+}
+
+.kode-input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border: 2px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.kode-input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+.kode-input:focus {
+    outline: none;
+    background: rgba(255,255,255,0.2);
+    border-color: white;
+}
+
+.btn-join {
+    padding: 1rem 2rem;
+    background: white;
+    color: var(--uca-primary);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-join:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Kelas Grid untuk Mahasiswa */
+.mahasiswa-kelas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.mahasiswa-kelas-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+}
+
+.mahasiswa-kelas-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--uca-gradient-primary);
+}
+
+.mahasiswa-kelas-card:nth-child(even)::before {
+    background: var(--uca-gradient-accent);
+}
+
+.mahasiswa-kelas-card:nth-child(3n)::before {
+    background: var(--uca-gradient-dark);
+}
+
+.mahasiswa-kelas-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.mahasiswa-kelas-content {
+    padding: 1.5rem;
+    position: relative;
+}
+
+.kelas-badge {
+    position: absolute;
+    top: -40px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: var(--shadow-md);
+}
+
+.kelas-name {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--uca-dark);
+    margin: 2.5rem 0 0.5rem 0;
+}
+
+.kelas-dosen {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.kelas-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Alert UCA Style */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    background: rgba(45, 139, 62, 0.1);
+    border-left-color: var(--uca-secondary);
+    color: var(--uca-secondary);
+}
+
+.alert-danger {
+    background: rgba(220, 53, 69, 0.1);
+    border-left-color: var(--uca-danger);
+    color: var(--uca-danger);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .join-kelas-form {
+        flex-direction: column;
+    }
+    
+    .kode-input-wrapper {
+        width: 100%;
+    }
+    
+    .btn-join {
+        width: 100%;
+    }
+    
+    .mahasiswa-kelas-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,138 @@
+:root{
+    --cream: #FFF9F0;
+    --white: #ffffff;
+    --green: #1e8a4d; /* hijau utama */
+    --green-soft: #dff6e9;
+    --muted: #7d8693;
+    --card-shadow: 0 6px 18px rgba(22,33,20,0.06);
+    --radius: 12px;
+    --accent: #2b9b5b;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Reset ringan */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--cream),#fff);color:#222}
+a{color:inherit;text-decoration:none}
+
+/* App layout */
+.app{display:flex;min-height:100vh}
+.sidebar{
+    width:260px;
+    background:linear-gradient(180deg,var(--white),#fbfbfb);
+    border-right:1px solid #eef2ee;
+    padding:1.25rem;
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+    box-shadow:var(--card-shadow);
+}
+.sidebar .brand{display:flex;gap:0.75rem;align-items:center}
+.logo{
+    width:48px;height:48px;border-radius:8px;
+    background:linear-gradient(135deg,var(--green),var(--accent));
+    display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:1.05rem;
+}
+.brand-text h1{font-size:0.95rem;margin:0;color:var(--green);font-weight:700}
+.brand-text small{color:var(--muted)}
+
+/* Nav */
+.nav{display:flex;flex-direction:column;gap:0.25rem;margin-top:0.8rem}
+.nav-item{
+    display:flex;gap:0.75rem;align-items:center;padding:0.6rem 0.75rem;border-radius:10px;color:#2b2b2b;font-weight:600;
+}
+.nav-item .icon{width: 28px;text-align:center}
+.nav-item .text{flex:1}
+.nav-item:hover{background:var(--green-soft)}
+.nav-item.active{background:linear-gradient(90deg,#e8f7ee, #f7fff9);border-left:4px solid var(--green);padding-left:0.6rem}
+
+/* Sidebar footer */
+.sidebar-footer{margin-top:auto;padding-top:0.5rem}
+.divider{height:1px;background:#f0f2f0;margin:0.6rem 0}
+
+/* Main area */
+.main-wrap{flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:0.8rem 1.25rem;border-bottom:1px solid #f0f2f0;background:transparent}
+.icon-btn{background:transparent;border:1px solid #e8efe8;padding:0.45rem 0.6rem;border-radius:8px;cursor:pointer}
+.user-chip{display:flex;gap:0.6rem;align-items:center}
+.avatar{width:40px;height:40px;border-radius:8px;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;font-weight:700}
+.user-info .name{font-weight:700}
+.small{font-size:0.85rem}
+.muted{color:var(--muted)}
+
+/* Main content */
+.main{padding:1.25rem;display:flex;flex-direction:column;gap:1rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--card-shadow);overflow:hidden}
+.card.stat{padding:1rem;text-align:left}
+.card-header{padding:0.85rem 1rem;border-bottom:1px solid #f4f7f4;font-weight:700;color:var(--green)}
+.card-body{padding:1rem}
+
+/* stat values */
+.value{font-size:2rem;font-weight:800;color:var(--green);margin-top:0.4rem}
+.label{font-size:0.9rem;color:var(--muted);margin-top:0.25rem}
+
+/* form */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.45rem;margin-bottom:0.25rem}
+.form-label{font-weight:600;color:#233}
+.form-control{padding:0.6rem 0.75rem;border:1px solid #e8efe8;border-radius:8px;background:#fff}
+.form-control:focus{outline:none;box-shadow:0 6px 18px rgba(34,138,77,0.08);border-color:var(--accent)}
+
+/* buttons */
+.btn{padding:0.6rem 0.9rem;border-radius:10px;border:1px solid transparent;cursor:pointer;font-weight:700}
+.btn.primary{background:var(--green);color:white}
+.btn.secondary{background:#fff;border:1px solid #e6e6e6}
+.btn.ghost{background:transparent;border:1px solid #ddd}
+
+/* form actions */
+.form-actions{margin-top:0.6rem;display:flex;gap:0.6rem;align-items:center}
+
+/* chart canvas */
+canvas{max-width:100%;display:block;padding:0.5rem}
+
+/* footer */
+.footer{text-align:center;color:var(--muted);padding:1.2rem 0;font-size:0.9rem}
+
+/* responsive */
+@media (max-width:900px){
+    .sidebar{position:fixed;left:-100%;top:0;height:100vh;z-index:999;transition:all .25s}
+    .sidebar.show{left:0}
+    .main-wrap{margin-left:0}
+}
+/* === Chart Size Fix === */
+.chart-box {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    margin-top: 1.5rem;
+    width: 10%;
+    max-width: 10px; /* ukuran biar sama dengan kartu stat */
+}
+
+.chart-box canvas {
+    width: 10% !important;
+    height: 10px !important;   /* kecilkan tinggi chart */
+}
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+}
+
+.topbar .right {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* agar tidak mepet */
+}
+
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--bg-soft);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+}

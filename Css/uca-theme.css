@@ -1,0 +1,506 @@
+/* Css/uca-theme.css - Theme Universitas Cendekia Abditama */
+
+:root {
+    /* Warna Utama UCA */
+    --uca-primary: #1e4d8b;        /* Biru UCA */
+    --uca-secondary: #2d8b3e;      /* Hijau UCA */
+    --uca-accent: #f4a92f;         /* Emas/Kuning Aksen */
+    --uca-dark: #0a2542;           /* Biru Gelap */
+    --uca-light: #f5f8fc;          /* Background Terang */
+    
+    /* Warna Tambahan */
+    --uca-success: #28a745;
+    --uca-danger: #dc3545;
+    --uca-warning: #ffc107;
+    --uca-info: #17a2b8;
+    
+    /* Gradients */
+    --uca-gradient-primary: linear-gradient(135deg, #1e4d8b 0%, #2d8b3e 100%);
+    --uca-gradient-accent: linear-gradient(135deg, #f4a92f 0%, #e89a25 100%);
+    --uca-gradient-dark: linear-gradient(135deg, #0a2542 0%, #1e4d8b 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(30, 77, 139, 0.1);
+    --shadow-md: 0 4px 8px rgba(30, 77, 139, 0.15);
+    --shadow-lg: 0 8px 16px rgba(30, 77, 139, 0.2);
+}
+
+/* Override Colors */
+body {
+    background-color: var(--uca-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar UCA Style */
+.navbar {
+    background: var(--uca-gradient-primary);
+    box-shadow: var(--shadow-md);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: white !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.navbar-brand::before {
+    content: '🎓';
+    font-size: 1.8rem;
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar-menu a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s;
+    font-weight: 500;
+}
+
+.navbar-menu a:hover {
+    opacity: 0.8;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-info span {
+    color: white;
+    font-weight: 500;
+}
+
+/* Stats Grid UCA */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    border-left: 5px solid var(--uca-primary);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: var(--uca-gradient-primary);
+    opacity: 0.1;
+    border-radius: 50%;
+    transform: translate(30%, -30%);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-left-width: 8px;
+}
+
+.stat-card:nth-child(1) {
+    border-left-color: var(--uca-primary);
+}
+
+.stat-card:nth-child(2) {
+    border-left-color: var(--uca-secondary);
+}
+
+.stat-card:nth-child(3) {
+    border-left-color: var(--uca-accent);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--uca-primary);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.stat-icon {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    font-size: 3rem;
+    opacity: 0.2;
+}
+
+/* Button UCA Style */
+.btn-primary {
+    background: var(--uca-gradient-primary);
+    border: none;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-success {
+    background: var(--uca-gradient-accent);
+    border: none;
+    color: white;
+}
+
+/* Card UCA Style */
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.card-header {
+    background: var(--uca-gradient-primary);
+    color: white;
+    padding: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border: none;
+}
+
+/* Grid Item (Kelas Card) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.grid-item {
+    background: white;
+    border-radius: 12px;
+    padding: 0;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+
+.grid-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: var(--uca-gradient-primary);
+}
+
+.grid-item:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.grid-item h3 {
+    color: var(--uca-dark);
+    margin: 0;
+    padding: 1.5rem 1.5rem 0.5rem;
+    font-size: 1.3rem;
+}
+
+.grid-item p {
+    padding: 0 1.5rem;
+}
+
+.grid-item p:last-child {
+    padding: 1rem 1.5rem 1.5rem;
+}
+
+/* Badge UCA Style */
+.badge {
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.badge-info {
+    background: var(--uca-primary);
+    color: white;
+}
+
+.badge-success {
+    background: var(--uca-secondary);
+    color: white;
+}
+
+.badge-danger {
+    background: var(--uca-danger);
+    color: white;
+}
+
+.badge-warning {
+    background: var(--uca-accent);
+    color: var(--uca-dark);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.container h2 {
+    color: var(--uca-dark);
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.container h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: var(--uca-gradient-accent);
+    border-radius: 2px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #999;
+}
+
+.empty-state-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
+
+/* Table UCA Style */
+.table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.table thead {
+    background: var(--uca-gradient-primary);
+    color: white;
+}
+
+.table tbody tr:hover {
+    background: rgba(30, 77, 139, 0.05);
+}
+
+/* Form UCA Style */
+.form-control {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    border-color: var(--uca-primary);
+    box-shadow: 0 0 0 3px rgba(30, 77, 139, 0.1);
+    outline: none;
+}
+
+/* Kelas Card Specific */
+.kelas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.kelas-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.kelas-card::before {
+    content: '';
+    display: block;
+    height: 120px;
+    background: var(--uca-gradient-primary);
+}
+
+.kelas-card:nth-child(even)::before {
+    background: var(--uca-gradient-accent);
+}
+
+.kelas-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.kelas-card-content {
+    padding: 1.5rem;
+    margin-top: -60px;
+    position: relative;
+}
+
+.kelas-badge {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: var(--shadow-md);
+    margin: 0 auto 1rem;
+}
+
+/* Alert UCA Style */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    background: rgba(45, 139, 62, 0.1);
+    border-left-color: var(--uca-secondary);
+    color: var(--uca-secondary);
+}
+
+.alert-danger {
+    background: rgba(220, 53, 69, 0.1);
+    border-left-color: var(--uca-danger);
+    color: var(--uca-danger);
+}
+
+/* Loading Animation */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 37, 66, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid rgba(255, 255, 255, 0.3);
+    border-top: 6px solid var(--uca-accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    }
+    
+    .navbar-menu {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    
+    .user-info {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+    }
+    
+    .navbar-menu a,
+    .user-info span {
+        width: 100%;
+    }
+    
+    .stats-grid,
+    .grid,
+    .kelas-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .container {
+        padding: 1rem;
+    }
+    
+    .stat-card {
+        padding: 1.5rem;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .btn,
+    .no-print {
+        display: none !important;
+    }
+    
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+}
